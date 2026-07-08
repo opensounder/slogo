@@ -2,6 +2,7 @@ package slogo
 
 import (
 	"encoding/binary"
+	"io"
 	"log"
 	"math"
 	"os"
@@ -25,21 +26,21 @@ func pointLatLng(lat float64, lng float64) Point {
 }
 
 func logOffset(file *os.File) {
-	offset, err := file.Seek(0, os.SEEK_CUR)
+	offset, err := file.Seek(0, io.SeekStart)
 	if err != nil {
 		log.Fatal(err)
 	}
 	log.Printf("Current Offset = %v", offset)
 }
 
-func logSize(t interface{}, msg string) {
+func logSize(t any, msg string) {
 	size := int64(binary.Size(t))
 	log.Printf("%s binary.Size()=%v\n", msg, size)
 }
 
 func logFloatAtOffset(file *os.File, offset int) {
 	var data float32
-	file.Seek(int64(offset), os.SEEK_SET)
+	file.Seek(int64(offset), io.SeekStart)
 	log.Printf("Float-")
 	err := binary.Read(file, binary.LittleEndian, &data)
 	if err != nil {
@@ -51,7 +52,7 @@ func logFloatAtOffset(file *os.File, offset int) {
 
 func logLongAtOffset(file *os.File, offset int) {
 	var data uint32
-	file.Seek(int64(offset), os.SEEK_SET)
+	file.Seek(int64(offset), io.SeekStart)
 	log.Printf("Long-")
 	err := binary.Read(file, binary.LittleEndian, &data)
 	if err != nil {
@@ -63,7 +64,7 @@ func logLongAtOffset(file *os.File, offset int) {
 
 func logShortAtOffset(file *os.File, offset int) {
 	var data uint16
-	file.Seek(int64(offset), os.SEEK_SET)
+	file.Seek(int64(offset), io.SeekStart)
 	log.Printf("Short-")
 	err := binary.Read(file, binary.LittleEndian, &data)
 	if err != nil {

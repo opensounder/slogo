@@ -61,7 +61,7 @@ func (p Point) String() string {
 	return fmt.Sprintf("<%d, %d>", p.YMerc, p.XMerc)
 }
 
-//Header represents the SLx file header. Same for all formats
+// Header represents the SLx file header. Same for all formats
 type Header struct {
 	Format    uint16
 	Version   uint16

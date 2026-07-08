@@ -6,12 +6,12 @@ import (
 	"os"
 )
 
-//Decoder is the general interface
+// Decoder is the general interface
 type Decoder interface {
 	Next(FrameReader) error
 }
 
-//OpenLog is a function
+// OpenLog is a function
 func OpenLog(path string) (logfile *os.File, header Header, err error) {
 	logfile, err = os.Open(path)
 	header = Header{}
@@ -29,7 +29,7 @@ func OpenLog(path string) (logfile *os.File, header Header, err error) {
 	return
 }
 
-//ReadHeader is another function
+// ReadHeader is another function
 func ReadHeader(r io.Reader) (header Header, err error) {
 	header = Header{}
 	err = binary.Read(r, binary.LittleEndian, &header)
@@ -50,7 +50,7 @@ func OpenDecoder(filename string) (*os.File, Decoder, error) {
 	return logfile, d, nil
 }
 
-//NewDecoder creates a new Decoder instance
+// NewDecoder creates a new Decoder instance
 func NewDecoder(r io.ReadSeeker, header Header) Decoder {
 	return &slDecoder{r: r, header: &header}
 }
